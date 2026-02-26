@@ -1,0 +1,77 @@
+{
+  "agent_name": "Contact Extraction Agent",
+  "agent_id": "699fd83d1b9c208ae6631337",
+  "description": "Parses meeting transcripts to extract attendee details (name, email, phone, title, region, role). Cross-references Google Calendar event data to enrich and validate contact information. Outputs structured contact records.",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "contacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string" },
+                "email": { "type": "string" },
+                "phone": { "type": "string" },
+                "title": { "type": "string" },
+                "company": { "type": "string" },
+                "region": { "type": "string" },
+                "role": { "type": "string" }
+              },
+              "required": ["name", "email", "phone", "title", "company", "region", "role"],
+              "additionalProperties": false
+            }
+          },
+          "meeting_title": { "type": "string" },
+          "meeting_date": { "type": "string" },
+          "total_attendees": { "type": "number" },
+          "summary": { "type": "string" }
+        },
+        "required": ["contacts", "meeting_title", "meeting_date", "total_attendees", "summary"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "response_schema": {
+    "contacts": [
+      {
+        "name": "string",
+        "email": "string",
+        "phone": "string",
+        "title": "string",
+        "company": "string",
+        "region": "string",
+        "role": "string"
+      }
+    ],
+    "meeting_title": "string",
+    "meeting_date": "string",
+    "total_attendees": "number",
+    "summary": "string"
+  },
+  "example_response": {
+    "contacts": [
+      {
+        "name": "sample string",
+        "email": "sample string",
+        "phone": "sample string",
+        "title": "sample string",
+        "company": "sample string",
+        "region": "sample string",
+        "role": "sample string"
+      }
+    ],
+    "meeting_title": "sample string",
+    "meeting_date": "sample string",
+    "total_attendees": 0,
+    "summary": "sample string"
+  }
+}

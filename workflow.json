@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Meeting Transcript",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "contact_agent",
+      "type": "Agent",
+      "label": "Contact Extraction Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "action_agent",
+      "type": "Agent",
+      "label": "Action Item Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Extracted Data",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "contact_agent"
+    },
+    {
+      "source": "contact_agent",
+      "target": "action_agent"
+    },
+    {
+      "source": "action_agent",
+      "target": "output_node"
+    }
+  ]
+}

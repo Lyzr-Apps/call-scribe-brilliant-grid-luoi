@@ -1,0 +1,40 @@
+{
+  "agent_name": "Action Item Agent",
+  "agent_id": "699fd82c59ac0da4094a9ff0",
+  "description": "Analyzes meeting transcripts to identify discussed action items, infer ownership based on context, and auto-generate priority scores from 0 (highest) to 5 (lowest). Outputs structured action items for review.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "action_items": [
+      {
+        "id": "string",
+        "description": "string",
+        "owner": "string",
+        "due_date": "string",
+        "priority": "number",
+        "context": "string",
+        "status": "string"
+      }
+    ],
+    "meeting_title": "string",
+    "total_items": "number",
+    "summary": "string"
+  },
+  "example_response": {
+    "action_items": [
+      {
+        "id": "sample string",
+        "description": "sample string",
+        "owner": "sample string",
+        "due_date": "sample string",
+        "priority": 0,
+        "context": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "meeting_title": "sample string",
+    "total_items": 0,
+    "summary": "sample string"
+  }
+}

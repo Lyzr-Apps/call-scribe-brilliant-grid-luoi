@@ -1,0 +1,40 @@
+{
+  "agents": [
+    {
+      "agent_id": "699fd83d1b9c208ae6631337",
+      "agent_name": "Contact Extraction Agent",
+      "node_id": "contact_agent",
+      "description": "Parses meeting transcripts to extract attendee details (name, email, phone, title, region, role). Cross-references Google Calendar event data to enrich and validate contact information. Outputs structured contact records.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "json",
+      "has_tools": true,
+      "tools": ["GOOGLECALENDAR_LIST_CALENDARS", "GOOGLECALENDAR_FIND_EVENT", "GOOGLECALENDAR_LIST_EVENTS"],
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "has_knowledge_base": false
+    },
+    {
+      "agent_id": "699fd82c59ac0da4094a9ff0",
+      "agent_name": "Action Item Agent",
+      "node_id": "action_agent",
+      "description": "Analyzes meeting transcripts to identify discussed action items, infer ownership based on context, and auto-generate priority scores from 0 (highest) to 5 (lowest). Outputs structured action items for review.",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "agent_type": "json",
+      "has_tools": false,
+      "tools": [],
+      "has_image_output": false,
+      "has_voice": false,
+      "has_file_output": false,
+      "has_knowledge_base": false
+    }
+  ],
+  "workflow_created": true,
+  "total_agents": 2
+}
