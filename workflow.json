@@ -7,15 +7,15 @@
       "nodeCategory": "input"
     },
     {
-      "id": "contact_agent",
-      "type": "Agent",
-      "label": "Contact Extraction Agent",
-      "nodeCategory": "agent"
-    },
-    {
       "id": "action_agent",
       "type": "Agent",
       "label": "Action Item Agent",
+      "nodeCategory": "agent"
+    },
+    {
+      "id": "contact_agent",
+      "type": "Agent",
+      "label": "Contact Extraction Agent",
       "nodeCategory": "agent"
     },
     {
@@ -28,14 +28,18 @@
   "edges": [
     {
       "source": "input_node",
-      "target": "contact_agent"
-    },
-    {
-      "source": "contact_agent",
       "target": "action_agent"
     },
     {
+      "source": "input_node",
+      "target": "contact_agent"
+    },
+    {
       "source": "action_agent",
+      "target": "output_node"
+    },
+    {
+      "source": "contact_agent",
       "target": "output_node"
     }
   ]
