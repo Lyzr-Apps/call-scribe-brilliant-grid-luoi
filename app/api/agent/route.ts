@@ -265,18 +265,28 @@ async function pollTask(task_id: string) {
 
   // Task failed
   if (task.status === 'failed') {
+    const failError = task.error || task.message || task.detail || 'Agent task failed'
     return NextResponse.json(
       {
         success: false,
         status: 'failed',
-        response: { status: 'error', result: {}, message: task.error || 'Agent task failed' },
-        error: task.error || 'Agent task failed',
+        response: { status: 'error', result: {}, message: failError },
+        error: failError,
       },
-      { status: 500 }
+      { status: 200 }  // Return 200 so fetchWrapper doesn't trigger iframe error reporting
     )
   }
 
   // Task completed — envelope extraction + parseLLMJson + normalizeResponse
+  if (!task.response) {
+    return NextResponse.json({
+      success: false,
+      status: 'completed',
+      response: { status: 'error', result: {}, message: 'Agent returned an empty response' },
+      error: 'Agent returned an empty response',
+    })
+  }
+
   const rawText = JSON.stringify(task.response)
   let moduleOutputs: ModuleOutputs | undefined
   let agentResponseRaw: any = rawText

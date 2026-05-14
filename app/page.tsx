@@ -1227,8 +1227,21 @@ export default function Page() {
       const result = await callAIAgent(transcript, CONTACT_AGENT_ID)
 
       if (result.success) {
+        // Try multiple parsing paths for resilient extraction
         const rawResult = result?.response?.result
-        const parsed = parseLLMJson(rawResult)
+        let parsed = parseLLMJson(rawResult)
+
+        // If parseLLMJson returned a fail object or null, try raw_response
+        if (!parsed || (parsed && parsed.success === false && parsed.data === null)) {
+          if (result.raw_response) {
+            parsed = parseLLMJson(result.raw_response)
+          }
+        }
+
+        // Check if contacts is nested one level deeper (double-wrapped)
+        if (parsed && !Array.isArray(parsed.contacts) && parsed.result && Array.isArray(parsed.result.contacts)) {
+          parsed = parsed.result
+        }
 
         if (parsed && Array.isArray(parsed.contacts)) {
           setContacts(parsed.contacts)
@@ -1263,13 +1276,20 @@ export default function Page() {
           })
         }
       } else {
+        // Extract meaningful error from various response shapes
+        const errorDetail =
+          result?.error
+          || result?.response?.message
+          || result?.details
+          || (typeof result?.response?.result === 'object' && result?.response?.result?.message)
+          || 'An error occurred while processing the transcript. The agent may require tool authentication -- check Lyzr Studio.'
         setMeetings((prev) =>
           prev.map((m) =>
             m.id === meetingId ? { ...m, status: 'error' as const, meeting_title: 'Error' } : m
           )
         )
         setStatusMessage({
-          text: result?.error ?? 'An error occurred while processing the transcript.',
+          text: typeof errorDetail === 'string' ? errorDetail : 'An error occurred while processing the transcript.',
           type: 'error',
         })
       }
@@ -1279,7 +1299,10 @@ export default function Page() {
           m.id === meetingId ? { ...m, status: 'error' as const, meeting_title: 'Error' } : m
         )
       )
-      setStatusMessage({ text: 'Network error. Please check your connection and try again.', type: 'error' })
+      setStatusMessage({
+        text: err instanceof Error ? `Error: ${err.message}` : 'Network error. Please check your connection and try again.',
+        type: 'error',
+      })
     } finally {
       setIsProcessingContacts(false)
       setActiveAgentId(null)
@@ -1312,8 +1335,21 @@ export default function Page() {
       const result = await callAIAgent(transcript, ACTION_ITEM_AGENT_ID)
 
       if (result.success) {
+        // Try multiple parsing paths for resilient extraction
         const rawResult = result?.response?.result
-        const parsed = parseLLMJson(rawResult)
+        let parsed = parseLLMJson(rawResult)
+
+        // If parseLLMJson returned a fail object or null, try raw_response
+        if (!parsed || (parsed && parsed.success === false && parsed.data === null)) {
+          if (result.raw_response) {
+            parsed = parseLLMJson(result.raw_response)
+          }
+        }
+
+        // Check if action_items is nested one level deeper (double-wrapped)
+        if (parsed && !Array.isArray(parsed.action_items) && parsed.result && Array.isArray(parsed.result.action_items)) {
+          parsed = parsed.result
+        }
 
         if (parsed && Array.isArray(parsed.action_items)) {
           const itemsWithApproval = parsed.action_items.map((item: ActionItem) => ({
@@ -1351,13 +1387,20 @@ export default function Page() {
           })
         }
       } else {
+        // Extract meaningful error from various response shapes
+        const errorDetail =
+          result?.error
+          || result?.response?.message
+          || result?.details
+          || (typeof result?.response?.result === 'object' && result?.response?.result?.message)
+          || 'An error occurred while extracting action items. The agent may need tool authentication -- check Lyzr Studio.'
         setMeetings((prev) =>
           prev.map((m) =>
             m.id === meetingId ? { ...m, status: 'error' as const, meeting_title: 'Error' } : m
           )
         )
         setStatusMessage({
-          text: result?.error ?? 'An error occurred while extracting action items.',
+          text: typeof errorDetail === 'string' ? errorDetail : 'An error occurred while extracting action items.',
           type: 'error',
         })
       }
@@ -1367,7 +1410,10 @@ export default function Page() {
           m.id === meetingId ? { ...m, status: 'error' as const, meeting_title: 'Error' } : m
         )
       )
-      setStatusMessage({ text: 'Network error. Please check your connection and try again.', type: 'error' })
+      setStatusMessage({
+        text: err instanceof Error ? `Error: ${err.message}` : 'Network error. Please check your connection and try again.',
+        type: 'error',
+      })
     } finally {
       setIsProcessingActions(false)
       setActiveAgentId(null)
